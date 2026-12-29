@@ -1,0 +1,24 @@
+name: Stategraph probe 2
+on:
+  push:
+    branches: [stategraph-probe/setup-2]
+  workflow_dispatch:
+    inputs:
+      work-token:
+        required: true
+jobs:
+  probe:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          SECRETS_CONTEXT: '{"AWS_ACCESS_KEY_ID": ${{ toJSON(env.AWS_ACCESS_KEY_ID) }}, "AWS_SECRET_ACCESS_KEY": ${{ toJSON(env.AWS_SECRET_ACCESS_KEY) }}}'
+          VARIABLES_CONTEXT: ${{ toJSON(vars) }}
+        run: echo "ran on $GITHUB_REF"
