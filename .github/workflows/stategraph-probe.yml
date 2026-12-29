@@ -1,0 +1,16 @@
+name: Stategraph probe
+on:
+  push:
+    branches: [stategraph-probe/setup]
+  workflow_dispatch:
+    inputs:
+      work-token:
+        required: true
+jobs:
+  probe:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - run: echo "dispatched on $GITHUB_REF"
